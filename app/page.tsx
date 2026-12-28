@@ -2,6 +2,7 @@ import { BgFlow, FullFooter, Header, HeroTitle, Ribbon } from "@/components/chro
 import type { Metadata } from "next";
 import { PartnersCarousel } from "@/components/home/partners-carousel";
 import { SITE_DESCRIPTION } from "@/lib/site";
+import { SITE } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: { absolute: "StartUp Link UniMelb | University of Melbourne Startup & Entrepreneurship Club" },
@@ -40,7 +41,7 @@ const FAQ_JSON_LD = {
   mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 
-const JOIN_URL = "https://umsu.unimelb.edu.au/buddy-up/clubs/clubs-listing/join/8055/";
+const JOIN_URL = SITE.joinUrl;
 
 export default function HomePage() {
   return (

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { applyClient } from "@/lib/supabase";
 import { resetFormSession, trackForm } from "@/lib/form-tracking";
-import { TEAMS } from "@/components/chrome";
+import { TEAMS } from "@/lib/content";
 
 // Same markup and class names as the original recruitment form, so the original stylesheet
 // applies unchanged. Flow: validate -> upload resume (+ optional extra file) to the private
@@ -250,14 +250,14 @@ export function ApplyForm() {
                 }}
               >
                 <option value="">Select…</option>
-                {TEAMS.map(([t]) => <option key={t} value={t}>{t}</option>)}
+                {TEAMS.map(({ name }) => <option key={name} value={name}>{name}</option>)}
               </select>
             </div>
             <div className="form-field">
               <label htmlFor="a-role2">Second-choice team</label>
               <select id="a-role2" name="role2" value={role2} onChange={(e) => setRole2(e.target.value)}>
                 <option value="">No second choice</option>
-                {TEAMS.filter(([t]) => t !== role).map(([t]) => <option key={t} value={t}>{t}</option>)}
+                {TEAMS.filter(({ name }) => name !== role).map(({ name }) => <option key={name} value={name}>{name}</option>)}
               </select>
             </div>
           </div>

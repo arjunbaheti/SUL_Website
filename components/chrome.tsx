@@ -4,17 +4,9 @@
 // the old site, so main.js re-initialises its effects on each page.
 
 import { Fragment } from "react";
+import { NAV, SITE, STATS, TEAMS } from "@/lib/content";
 
-const JOIN_URL = "https://umsu.unimelb.edu.au/buddy-up/clubs/clubs-listing/join/8055/";
-
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/events", label: "What's on" },
-  { href: "/partners", label: "Partner with us" },
-  { href: "/committee", label: "Committee" },
-  { href: "/recruitment", label: "Recruitment" },
-];
+const JOIN_URL = SITE.joinUrl;
 
 function Logo({ large = false }: { large?: boolean }) {
   return (
@@ -146,17 +138,11 @@ export function Ribbon({ items, speed, hero = false }: { items: string[]; speed:
 }
 
 export function Stats() {
-  const stats: [string, string, string][] = [
-    ["700", "+", "Members in 2025"],
-    ["45", "+", "Committee"],
-    ["10", "+", "Events a year"],
-    ["4", "", "Branches nationally"],
-  ];
   return (
     <div className="stats-grid" style={{ marginTop: "3.5rem" }}>
-      {stats.map(([n, suffix, label]) => (
+      {STATS.map(({ value, suffix, label }) => (
         <div className="stat reveal" key={label}>
-          <div className="num"><span data-count={n} data-suffix={suffix}>0</span></div>
+          <div className="num"><span data-count={value} data-suffix={suffix}>0</span></div>
           <div className="label">{label}</div>
         </div>
       ))}
@@ -176,13 +162,6 @@ export function HeroTitle({ lines }: { lines: [string, React.ReactNode][] }) {
   );
 }
 
-export const TEAMS = [
-  ["Events", "Plan and run the talks, socials and flagship nights our members show up for."],
-  ["Projects", "Work with industry startups on real projects that contribute to their business."],
-  ["External Relations", "Build partnerships with startups, investors and sponsors across the ecosystem."],
-  ["Marketing", "Tell our story across socials, campaigns and content that grows the club."],
-] as const;
-
 export function TeamGrid() {
   return (
     <section className="section apply-teams">
@@ -191,7 +170,7 @@ export function TeamGrid() {
           <h2>Where would you fit?</h2>
         </div>
         <div className="team-grid">
-          {TEAMS.map(([name, blurb], i) => (
+          {TEAMS.map(({ name, blurb }, i) => (
             <article className="team-tile" key={name}>
               <span className="team-num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{name}</h3>

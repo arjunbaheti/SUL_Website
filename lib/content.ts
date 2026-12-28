@@ -1,4 +1,7 @@
-// Site content that changes between committees. Edit here, no other code needs touching.
+// Site content that changes between committees: navigation, committee roster, partners, team
+// blurbs, stats and the club's key links. This is the single source of truth for them, imported
+// by the pages and by components/chrome.tsx. (A few inline mailto: and Instagram links in the
+// page markup still use SITE.email / SITE.instagram's values by hand.)
 
 export const SITE = {
   name: "StartUp Link UniMelb",
@@ -54,11 +57,11 @@ export const TEAMS = [
   { name: "Projects", blurb: "Work with industry startups on real projects that contribute to their business." },
   { name: "External Relations", blurb: "Build partnerships with startups, investors and sponsors across the ecosystem." },
   { name: "Marketing", blurb: "Tell our story across socials, campaigns and content that grows the club." },
-];
+] as const;
 
 export const STATS = [
-  { value: 700, suffix: "+", label: "Members in 2025" },
-  { value: 45, suffix: "+", label: "Committee" },
-  { value: 10, suffix: "+", label: "Events a year" },
-  { value: 4, suffix: "", label: "Branches nationally" },
-];
+  { value: "700", suffix: "+", label: "Members in 2025" },
+  { value: "45", suffix: "+", label: "Committee" },
+  { value: "10", suffix: "+", label: "Events a year" },
+  { value: "4", suffix: "", label: "Branches nationally" },
+] as const;
