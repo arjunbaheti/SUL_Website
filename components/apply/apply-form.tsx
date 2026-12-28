@@ -64,6 +64,10 @@ export function ApplyForm() {
   const [statement, setStatement] = useState("");
   const [experience, setExperience] = useState("");
   const [picked, setPicked] = useState<{ resume: string; extra: string }>({ resume: "", extra: "" });
+  // First- and second-choice teams. Kept in state so the second-choice list can drop whatever
+  // is picked first (you can't pick the same team twice).
+  const [role, setRole] = useState("");
+  const [role2, setRole2] = useState("");
 
   // Anonymous progress tracking for the committee's Health dashboard (field names only, no answers).
   useEffect(() => { trackForm("view"); }, []);
@@ -159,6 +163,7 @@ export function ApplyForm() {
         degree: val("degree"),
         year_level: val("year"),
         role: val("role"),
+        // The second-choice list already excludes the first choice; this is a backstop.
         role_secondary: val("role2") === val("role") ? "" : val("role2"),
         statement: val("statement"),
         experience: val("experience"),
@@ -233,16 +238,27 @@ export function ApplyForm() {
           <div className="grid grid-2">
             <div className="form-field">
               <label htmlFor="a-role">First-choice team <Req /></label>
-              <select id="a-role" name="role" required defaultValue="">
+              <select
+                id="a-role"
+                name="role"
+                required
+                value={role}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setRole(next);
+                  // If the second choice now matches the first, clear it so what's shown is what's stored.
+                  if (next && next === role2) setRole2("");
+                }}
+              >
                 <option value="">Select…</option>
                 {TEAMS.map(([t]) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div className="form-field">
               <label htmlFor="a-role2">Second-choice team</label>
-              <select id="a-role2" name="role2" defaultValue="">
+              <select id="a-role2" name="role2" value={role2} onChange={(e) => setRole2(e.target.value)}>
                 <option value="">No second choice</option>
-                {TEAMS.map(([t]) => <option key={t} value={t}>{t}</option>)}
+                {TEAMS.filter(([t]) => t !== role).map(([t]) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
           </div>
