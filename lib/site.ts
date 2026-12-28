@@ -1,10 +1,12 @@
 // Site-wide details used for SEO: the canonical URL, names people search for, and the JSON-LD
 // structured data Google reads to understand who we are.
 
-/** Production URL. Vercel provides the live domain at build time. */
+/** Production URL. Vercel provides the live domain at build time. Falls back to the known
+ *  production domain (not localhost) so canonical URLs, the sitemap and robots.txt stay correct
+ *  in any build without the Vercel env var; matches PUBLIC_ORIGIN in next.config.ts. */
 export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+  : "https://sul-website.vercel.app";
 
 export const SITE_NAME = "StartUp Link UniMelb";
 

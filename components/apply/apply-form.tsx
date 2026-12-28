@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { applyClient } from "@/lib/supabase";
 import { resetFormSession, trackForm } from "@/lib/form-tracking";
 import { TEAMS } from "@/components/chrome";
@@ -51,13 +51,12 @@ function Counter({ id, value }: { id: string; value: string }) {
   const n = wordCount(value);
   return (
     <p className="form-hint" id={`${id}-hint`} style={{ color: n > WORD_LIMIT ? "#ff8a8a" : undefined }}>
-      <span id={`${id}-count`}>{n}</span> / 200 words
+      <span id={`${id}-count`}>{n}</span> / {WORD_LIMIT} words
     </p>
   );
 }
 
 export function ApplyForm() {
-  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<{ text: string; error: boolean }>({ text: "", error: false });
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -201,7 +200,7 @@ export function ApplyForm() {
 
   return (
     <>
-      <form className="card apply-card" id="apply-form" noValidate ref={formRef} onSubmit={onSubmit} onInput={clearInvalid} onChange={(e) => { clearInvalid(e); noteProgress(e); }} onBlur={noteProgress} hidden={success !== null}>
+      <form className="card apply-card" id="apply-form" noValidate onSubmit={onSubmit} onInput={clearInvalid} onChange={(e) => { clearInvalid(e); noteProgress(e); }} onBlur={noteProgress} hidden={success !== null}>
         <fieldset className="apply-group">
           <legend><span className="step-text">About you<small>Who we&apos;re talking to.</small></span></legend>
           <div className="form-field">
